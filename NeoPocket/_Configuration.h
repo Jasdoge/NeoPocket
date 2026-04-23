@@ -72,8 +72,8 @@ namespace Configuration{
 		//Animator::animRainbowWave();
 		//Animator::animWaveSparkle();
 		//Animator::animFire();
-		//Animator::animEqualizer();
-		Animator::animHoff();
+		Animator::animEqualizer();
+		//Animator::animHoff();
 	}
 
 

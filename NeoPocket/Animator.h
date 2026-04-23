@@ -397,23 +397,24 @@ namespace Animator{
 
 	void animEqualizer(){
 
-		const uint16_t FADE_SPEED = 400;
+		const uint16_t FADE_SPEED = 500;
 		const uint8_t yellowStart = 5;
 		const uint8_t redStart = 8;
 		const uint32_t ms = millis();
 		const uint32_t delta = ms-timer_a;
+		const uint8_t numSets = NUM_PIXELS/2;
+		const float pixelSize = 1.0/numSets;
 		timer_a = ms;
 
 		float breath = sin(ms/4000.0*PI*2)*0.5+0.5;
 		breath = breath * 0.75 + 0.25;
 
-		const uint8_t numSets = NUM_PIXELS/2;
 
 		const uint32_t up = ms-timer_c;
-		if( up > 75 )
+		if( up > 50 )
 			timer_b -= delta;
 
-		if( up > FADE_SPEED*0.5 ){
+		if( up > FADE_SPEED*0.1 ){
 			
 			float rand = (quickRand(0, FADE_SPEED*0.5) + FADE_SPEED*0.5) / (float)FADE_SPEED;
 			rand *= FADE_SPEED;
@@ -436,10 +437,17 @@ namespace Animator{
 			
 			uint8_t localI = numSets-i-1;
 			float myPerc = (float)localI/numSets;
-			const bool isOn = perc >= myPerc; 
-			uint8_t g = (isOn && localI < redStart) * 255;
+			float aa = perc-myPerc;
+
+			float intens = 0.0;
+			if( aa > 0 )
+				intens = 1.0;
+			else if( aa > -pixelSize )
+				intens = 1.0 - fabs(aa/pixelSize);
+
+			uint8_t g = (localI < redStart ? 255 : 0) * intens;
 			uint8_t b = 0;
-			uint8_t r = (isOn && localI >= yellowStart) * 255;
+			uint8_t r = (localI > yellowStart ? 255 : 0) * intens;
 			setLED(i, r*breath*fadePerc, g*breath*fadePerc, b*breath*fadePerc);
 
 		}
