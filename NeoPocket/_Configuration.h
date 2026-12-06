@@ -50,6 +50,23 @@ namespace Configuration{
 
 		}
 
+		Animator::setMaxBrightness(200);
+		Animator::setColor(1,1,1);
+
+		
+		if( mode == 1 ){
+			Animator::animTriColor(
+				0.01, .5, 0.02,
+				.5, .5, .5,
+				1.0000, 0.2, 0.02,
+				1000.0, 2.0
+			);
+			return;
+		}
+
+		
+
+
 		
 		// :: Normal programs go here ::
 		// Mode that changes color every so often
@@ -59,7 +76,6 @@ namespace Configuration{
 		float g = fabs(1.0-perc*2);
 		float b = 1.0-g;
 		*/
-		Animator::setColor(  1, 0.0, 0 );
 		//Animator::setColor(  0, 1, 0 );
 		//Animator::setColor(  0.5, 0, 0.5 ); 
 		//Animator::setColor(  0, 0.1, 1 );
@@ -72,8 +88,17 @@ namespace Configuration{
 		//Animator::animRainbowWave();
 		//Animator::animWaveSparkle();
 		//Animator::animFire();
-		Animator::animEqualizer();
+		//Animator::animEqualizer();
 		//Animator::animHoff();
+
+		// Latvia
+		Animator::animTriColor(
+			.5,0.01,0.01,
+			.25,.25,.25,
+			.5,0.01,0.01,
+			1000.0, 2.0
+		);
+
 	}
 
 

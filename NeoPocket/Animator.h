@@ -320,6 +320,56 @@ namespace Animator{
 		
 	}
 	
+	void animTriColor( 
+		float rA, float gA, float bA, 
+		float rB, float gB, float bB,
+		float rC, float gC, float bC,
+		uint16_t speed = 2000, float waveWidth = 2.0
+	){
+
+		const float perc = (float)(millis()%speed) / speed;
+		const uint8_t numSets = NUM_PIXELS/2;			// 
+		
+		// run on each pixel
+		for( uint8_t i = 0; i < numSets; ++i ){
+			
+			const float myOffset = (float)i/numSets;		// Value between 0 and 1
+			uint8_t r = 0, g = 0, b = 0;
+			float s = sin(
+				perc*PI*2+
+				myOffset*PI*2/waveWidth
+			)/2+0.5;
+			s = s*0.5+0.5;
+
+			s *= fadePerc;
+
+			if( i < numSets/3 ){
+				
+				g = gA*255.0*maxGreen*s;
+				b = bA*255.0*maxBlue*s;
+				r = rA*255.0*maxRed*s;
+
+			}
+			else if( i >= numSets-numSets/3 ){
+				g = gC*255.0*maxGreen*s;
+				b = bC*255.0*maxBlue*s;
+				r = rC*255.0*maxRed*s;
+			}
+			else{
+				g = gB*255.0*maxGreen*s;
+				b = bB*255.0*maxBlue*s;
+				r = rB*255.0*maxRed*s;
+			}
+
+
+			setLED(i, r, g, b);
+
+		}
+		
+		output();
+
+
+	}
 
 	// saturation : How saturated should the rainbow be? Between 0 and 100. A lower value generates a more bleached rainbow.
 	// waveWidth : How wide should the waves be? In full strip lengths
